@@ -198,22 +198,35 @@ body.hb-alt [style*="border-left: 1px solid #2"]{border-left-color:var(--line)!i
 body.hb-alt [style*="background: #16151a"],body.hb-alt [style*="background: #121722"],body.hb-alt [style*="background: #15121b"],
 body.hb-alt [style*="background: #1c1a1f"],body.hb-alt [style*="background: #161b24"],body.hb-alt [style*="background: #1a1622"],
 body.hb-alt [style*="background: #121115"],body.hb-alt [style*="background: #10141c"],body.hb-alt [style*="background: #120f17"]{background:var(--tint)!important}
-/* class colour, darkened for light glass */
-body.hb-alt.cls-pal{--cls:#9a6f0c;--chip:#2f5f9e;--chipbg:rgba(70,130,220,.12)}
-body.hb-alt.cls-mag{--cls:#2a76b8;--chip:#6a4fc4;--chipbg:rgba(130,100,230,.12)}
-body.hb-alt.cls-rog{--cls:#6c45c2;--chip:#23804a;--chipbg:rgba(50,170,100,.12)}
-:root.hb-dark body.hb-alt.cls-pal{--cls:#f2c14e;--chip:#8cc0ff;--chipbg:rgba(110,170,255,.16)}
-:root.hb-dark body.hb-alt.cls-mag{--cls:#7fd0ff;--chip:#c3b5ff;--chipbg:rgba(160,140,255,.16)}
-:root.hb-dark body.hb-alt.cls-rog{--cls:#c9a2ff;--chip:#7ee0a1;--chipbg:rgba(110,220,150,.14)}
 body.hb-alt [style*="color: #f2c14e"],body.hb-alt [style*="color: #7fd0ff"],body.hb-alt [style*="color: #c9a2ff"]{color:var(--cls)!important}
 body.hb-alt [style*="border: 2px solid #f2c14e"],body.hb-alt [style*="border: 2px solid #7fd0ff"],body.hb-alt [style*="border: 2px solid #c9a2ff"]{border-color:var(--cls)!important}
 body.hb-alt [style*="color: #8cc0ff"],body.hb-alt [style*="color: #c3b5ff"],body.hb-alt [style*="color: #7ee0a1"]{color:var(--chip)!important}
 body.hb-alt [style*="background: rgba(110,170,255,0.16)"],body.hb-alt [style*="background: rgba(160,140,255,0.16)"],body.hb-alt [style*="background: rgba(110,220,150,0.14)"]{background:var(--chipbg)!important}
 body.hb-alt [style*="font-family"]{font-family:var(--font)!important}
-/* alts page: keep the class-colour header bars */
-.alt .bar{overflow:visible!important;border-radius:0!important;color:#111114!important}
-.alt.pal .bar{background:linear-gradient(90deg,#c99a2e,#f2c14e)!important}
-.alt.mag .bar{background:linear-gradient(90deg,#3a8ee0,#a6e1ff)!important}
-.alt.rog .bar{background:linear-gradient(90deg,#7b3fe4,#c39bff)!important}
 /* one font everywhere, even where a page set its own inline */
 body.hb-shell .app,body.hb-shell .app *{font-family:var(--font)!important}
+
+/* ---------- class colours, muted to sit with atomic purple ---------- */
+.alt.pal,body.hb-alt.cls-pal{--c:#94763a;--ct:rgba(201,160,72,.20);--cg:rgba(201,160,72,.55)}
+.alt.mag,body.hb-alt.cls-mag{--c:#4c78a0;--ct:rgba(96,150,206,.20);--cg:rgba(96,150,206,.55)}
+.alt.rog,body.hb-alt.cls-rog{--c:#76589f;--ct:rgba(140,104,196,.20);--cg:rgba(140,104,196,.55)}
+:root.hb-dark .alt.pal,:root.hb-dark body.hb-alt.cls-pal{--c:#dcc08a;--ct:rgba(201,160,72,.16)}
+:root.hb-dark .alt.mag,:root.hb-dark body.hb-alt.cls-mag{--c:#a9c7e3;--ct:rgba(96,150,206,.16)}
+:root.hb-dark .alt.rog,:root.hb-dark body.hb-alt.cls-rog{--c:#c6abe8;--ct:rgba(140,104,196,.18)}
+body.hb-alt{--cls:var(--c);--chip:var(--c);--chipbg:var(--ct)}
+
+/* alts page cards: tinted glass instead of loud banners */
+.alt .bar{background:linear-gradient(135deg,var(--ct),transparent 75%)!important;color:var(--ink)!important;font:700 15px var(--font)!important;letter-spacing:-.03em;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line2)}
+.alt .bar::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 1px var(--cg);flex:none}
+.alt .bar::after{content:"→";margin-left:auto;color:var(--c);transition:transform .2s}
+.alt:hover .bar::after{transform:translateX(3px)}
+.alt:hover{border-color:var(--cg)!important}
+.alt .body b{font:600 12.5px var(--font)!important;color:var(--c)}
+.alt .body span{font-size:11.5px!important}
+
+/* alt guide pages: same tinted-glass header */
+body.hb-alt header{background:linear-gradient(135deg,var(--ct),transparent 70%)!important;border-bottom:1px solid var(--line2);padding:22px 28px!important}
+body.hb-alt header h1{color:var(--ink)!important;display:flex;align-items:center;gap:12px;font-weight:700!important}
+body.hb-alt header h1::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 12px 2px var(--cg);flex:none}
+body.hb-alt header span{background:var(--glass2)!important;color:var(--c)!important;border:1px solid var(--edge);box-shadow:var(--shadow-sm);font:600 11px var(--font)!important;letter-spacing:.12em;text-transform:uppercase;border-radius:999px!important;padding:6px 14px!important}
+body.hb-alt [style*="border: 2px solid"]{border-width:1px!important;background:var(--ct)!important}

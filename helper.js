@@ -158,13 +158,30 @@ let GN=null;
 function guideNames(){if(GN)return GN;GN=new Map();(typeof STOPS!=='undefined'?STOPS:[]).forEach(s=>s.q.forEach((y,j)=>{if(y[0]==='turn')return;const b=norm(String(y[1]).replace(/^Hand in: /,'').replace(/,? part \d+/i,''));if(!GN.has(b))GN.set(b,[]);GN.get(b).push([s,j])}));return GN}
 function preMissing(nm,s0,i0){const me=norm(String(nm).replace(/^Hand in: /,'').replace(/,? part \d+/i,''));const pb=PRE[me]||[];const G=guideNames();
  for(const p of pb){if(p===me)continue;const rows=G.get(p);if(!rows)continue;if(s0&&rows.some(([s,j])=>s===s0&&j<i0))continue;if(C&&IX.done.has(p))continue;if(rows.some(([s,j])=>isDoneRow(s,j)))continue;return rows[0][0].q[rows[0][1]][1]}return null}
+
+// ---- quest level colour + XP (Wowhead Forever data, classic colour/XP rules) ----
+var QX={};
+fetch('data/qxp.json?v=1').then(r=>r.json()).then(j=>{QX=j;try{render()}catch(e){}}).catch(()=>{});
+const grayLv=L=>L<=5?0:L<=39?L-Math.floor(L/10)-5:L-Math.floor(L/5)-1;
+const qColor=(q,L)=>{const d=q-L;return d>=5?'red':d>=3?'orange':d>=-2?'yellow':q>grayLv(L)?'green':'gray'};
+const qXpAt=(xp,q,L)=>{const d=L-q;const f=d<=5?1:d===6?.8:d===7?.6:d===8?.4:d===9?.2:.1;return Math.round(xp*f/5)*5};
+const grayAt=q=>{for(let L=q;L<=70;L++)if(grayLv(L)>=q)return L;return 99};
+function qxChip(nm){
+ const key=String(nm).replace(/^Hand in: /,'');const d=QX[key];if(!d)return '';
+ const [q,req,xp]=d;const L=C&&C.lv?C.lv:0;const col=L?qColor(q,L):'none';
+ const fmt=n=>n.toLocaleString('en-US');let x=xp?`${fmt(xp)} xp`:'';let note='';
+ if(L&&xp){const now=qXpAt(xp,q,L);if(now<xp)x=`<s>${fmt(xp)}</s> ${fmt(now)} xp`}
+ if(L){if(col==='red'||col==='orange'||col==='yellow')note=` · green at ${q+3}, gray at ${grayAt(q)}`;else if(col==='green')note=` · gray at ${grayAt(q)}`;else if(col==='gray')note=' · gray for you'}
+ const title=`Quest level ${q}${req?` (needs ${req})`:''}. Colour is for your Lv ${L||'?'}: XP drops once you're 6+ levels above the quest. XP from Wowhead.`;
+ return `<span class="qx qx-${col}" title="${esc(title)}"><i></i>Lv ${q}${x?' · '+x:''}${note}</span>`;
+}
 function rowHtml(s,i){const x=s.q[i];const[t,nm,wh,tip,df]=x;const tg=T[t]||T.do;const k=qid(s,i);const a=auto(s,i);const c=isDoneRow(s,i);let h='';
   const badge=c?(a.done&&!(k in ov)?'<span class="st st-sync">✓ SYNCED</span>':''):a.badge==='ready'?'<span class="st st-ready">READY TO TURN IN</span>':a.badge==='log'?'<span class="st st-log">IN LOG</span>':a.badge==='lv'?'<span class="st st-lv">LEVEL READY</span>':'';
   const part=!c&&a.partial?`<span class="st st-part">${a.partial}</span>`:'';
   const pb=PRE[norm(String(nm).replace(/,? part \d+/i,''))]||[];const lock=!c&&t!=='turn'?s.q.findIndex((y,j)=>j<i&&pb.includes(norm(String(y[1]).replace(/,? part \d+/i,'')))&&!isDoneRow(s,j)):-1;
   const pm=!c&&t!=='turn'&&lock<0?preMissing(nm,s,i):null;const lockH=lock>=0?`<span class="st st-lock">🔒 after ${esc(s.q[lock][1])}</span>`:pm?`<span class="st st-lock" title="The quest giver won't offer this until that one is turned in">🔒 needs ${esc(pm)} first</span>`:'';
   const lt=!c&&later[k];const lbtn=c?'':`<button class="lbtn${lt?' on':''}" data-lk="${k}" data-ls="${s.id}" title="${lt?'Put it back in the route':'Skip it for now. It stays on your Saved for later list and stops holding up your progress'}">${lt?'↩ back in':'⏭ later'}</button>`;
-  h+=`<div class="q ${t==='bag'?'bag':''} ${t==='mage'?'mageq':''} ${df?'diff':''} ${c?'chk':''}" data-q="${k}" data-s="${s.id}" data-i="${i}"><span class="box">${c?'✓':''}</span><span class="bang ${tg[2]}">${tg[0]}</span><div><div class="n">${esc(nm)}${df?'<span class="mg">❄ MAGE</span>':''}${badge}${part}${lockH}${lt?'<span class="st st-later">SAVED FOR LATER</span>':''}${lbtn}</div><div class="s">${esc(wh)}</div>${npcLine(s,i)}${tip?`<div class="tip">${tipHtml(tip)}</div>${bisChips(tip)}`:''}</div><span class="tag ${tg[2]}">${tg[1]}</span></div>`;
+  h+=`<div class="q ${t==='bag'?'bag':''} ${t==='mage'?'mageq':''} ${df?'diff':''} ${c?'chk':''}" data-q="${k}" data-s="${s.id}" data-i="${i}"><span class="box">${c?'✓':''}</span><span class="bang ${tg[2]}">${tg[0]}</span><div><div class="n">${esc(nm)}${df?'<span class="mg">❄ MAGE</span>':''}${t==='train'||t==='bag'?'':qxChip(nm)}${badge}${part}${lockH}${lt?'<span class="st st-later">SAVED FOR LATER</span>':''}${lbtn}</div><div class="s">${esc(wh)}</div>${npcLine(s,i)}${tip?`<div class="tip">${tipHtml(tip)}</div>${bisChips(tip)}`:''}</div><span class="tag ${tg[2]}">${tg[1]}</span></div>`;
  return h}
 
 
@@ -243,7 +260,7 @@ function townSec(s,p){
  const maxR=Math.max(1,...rows.map(i=>rnd[i]));let h='';
  notes.forEach((it,n)=>{const c=lineDone(s,p.si,it.ii,p.k,it.text);const k=lineKey(s,p.si,it.ii);const ln=lineNpc(s,p.k,it.text);
   h+=`<div class="q pl ${c?'chk':''}" data-l="${k}" data-kind="${p.k}" data-t="${esc(it.text)}"><span class="box">${c?'✓':''}</span><span class="pnum">🧭</span><div><div class="n">${esc(ln.name)}${ln.html}</div></div><span></span></div>`});
- const li=(i,who,extra='')=>{const x=s.q[i];const c=isDoneRow(s,i);return `<li class="${c?'done':''}"><span class="tb">${c?'✓':'○'}</span><b>${esc(x[1])}</b>${who?' · '+npcTxt(who):''}${extra}</li>`};
+ const li=(i,who,extra='')=>{const x=s.q[i];const c=isDoneRow(s,i);return `<li class="${c?'done':''}"><span class="tb">${c?'✓':'○'}</span><b>${esc(x[1])}</b>${qxChip(x[1])}${who?' · '+npcTxt(who):''}${extra}</li>`};
  const turns=rows.filter(i=>rnd[i]===0);
  if(turns.length){h+=`<div class="tphase"><div class="tph">↩ Turn in first <small>stuff you've been carrying</small></div>`;turns.forEach(i=>h+=rowHtml(s,i));h+='</div>'}
  for(let r=1;r<=maxR;r++){const rr=rows.filter(i=>rnd[i]===r);if(!rr.length)continue;

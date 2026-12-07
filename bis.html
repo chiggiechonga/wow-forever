@@ -76,7 +76,7 @@ h2{margin:0;font:600 20px "Space Grotesk",Inter,sans-serif}
  </div>
  <div class="page">
   <div class="specline"><h2 id="specName"></h2><span class="sub" id="specSub"></span></div>
-  <div class="legend"><span>✂️ your tailor alt makes it</span><span>⭐ new in Forever</span><span>🧭 already on your leveling route</span><span>⚠️ unconfirmed, hover it in game first</span><span>🏆 PvP vendor</span><span>✓ = you have it (tick it in the list)</span></div>
+  <div class="legend"><span>✂️ your tailor alt makes it</span><span>🔒 binds on pickup, only works if you craft it yourself</span><span>⭐ new in Forever</span><span>🧭 already on your leveling route</span><span>⚠️ unconfirmed, hover it in game first</span><span>🏆 PvP vendor</span><span>✓ = you have it (tick it in the list)</span></div>
   <div class="doll">
    <div class="col left" id="L"></div>
    <div class="detail" id="D"></div>
@@ -121,10 +121,10 @@ const SPECS={
   neck:[O("Animated Chain Necklace",'r',"Stratholme · Ramstein the Gorger (12%)",""),O("Heart of the Fiend",'r',"Scholomance · Kirtonos the Herald (20%)",""),O("Orb of the Darkmoon",'r',"Darkmoon Faire · 1200 tickets",""),O("Tooth of Gnarr",'r',"UBRS · General Drakkisath (24%)","")],
   shoulder:[O("Pauldrons of Conviction",'r',"Tailoring","New Forever Conviction set (pre-raid tailoring).",'cn'),O("Devout Mantle",'r',"UBRS · Solakar Flamewreath (19%)",""),O("Dreadmist Mantle",'r',"Scholomance · Jandice Barov (17%)",""),O("Magister's Mantle",'r',"Scholomance · Ras Frostwhisper (18%)","")],
   back:[O("Hide of the Wild",'e',"Leatherworking (~165g on the AH)","Your leatherworking alt can make it, or buy it.",'c'),O("Cloak of the Cosmos",'e',"Dire Maul West · Immol'thar (16%)",""),O("Soulwoven Drape",'r',"Scholomance · Vectus (3.5%)",""),O("Chimaera Wing Cape",'r',"Quest: Bait the Beast (Mount Hyjal)","",'n')],
-  chest:[O("Truefaith Vestments",'r',"Tailoring 295 · priest only","Pattern drops from Balnazzar (Stratholme Live).",'c'),O("Devout Robe",'r',"UBRS · General Drakkisath (11%)",""),O("Magister's Robes",'r',"UBRS · General Drakkisath (10%)",""),O("The Postmaster's Tunic",'r',"Stratholme · Postmaster Malown (25%)","")],
-  wrist:[O("Nethergeld Cuffs",'r',"Tailoring 205","",'cn'),O("Ironweave Bracers",'r',"LBRS · Halycon (23%)",""),O("Funeral Cuffs",'r',"LBRS · Shadow Hunter Vosh'gajin (13%)",""),O("Wyrmthalak's Shackles",'r',"Quest: Maxwell's Mission (LBRS)","")],
-  hands:[O("Mooncloth Gloves",'r',"Tailoring","",'c'),O("Handguards of Conviction",'r',"Tailoring","Conviction set.",'cn'),O("Devout Gloves",'r',"Stratholme · Archivist Galford (21%) · BoE",""),O("Gilded Gloves",'r',"Tailoring","",'cn')],
-  waist:[O("Wisdom of the Timbermaw",'r',"Tailoring 255 (~30g on the AH)","Pattern from Timbermaw Hold rep.",'c'),O("Whipvine Cord",'r',"Dire Maul East · Alzzin the Wildshaper (19%)",""),O("Belt of the Archmage",'e',"Tailoring","",'c'),O("Gilded Waistcord",'r',"Tailoring","",'cn')],
+  chest:[O("Truefaith Vestments",'r',"Tailoring 295 · priest only","Binds on pickup, so your alt can't make it for you: you'd need Tailoring 295 on Brownie. Pattern drops from Balnazzar (Stratholme Live).",'b'),O("Devout Robe",'r',"UBRS · General Drakkisath (11%)",""),O("Magister's Robes",'r',"UBRS · General Drakkisath (10%)",""),O("The Postmaster's Tunic",'r',"Stratholme · Postmaster Malown (25%)","")],
+  wrist:[O("Nethergeld Cuffs",'r',"Tailoring 205","",'bn'),O("Ironweave Bracers",'r',"LBRS · Halycon (23%)",""),O("Funeral Cuffs",'r',"LBRS · Shadow Hunter Vosh'gajin (13%)",""),O("Wyrmthalak's Shackles",'r',"Quest: Maxwell's Mission (LBRS)","")],
+  hands:[O("Mooncloth Gloves",'r',"Tailoring","",'c'),O("Handguards of Conviction",'r',"Tailoring","Conviction set.",'cn'),O("Devout Gloves",'r',"Stratholme · Archivist Galford (21%) · BoE",""),O("Gilded Gloves",'r',"Tailoring","",'bn')],
+  waist:[O("Wisdom of the Timbermaw",'r',"Tailoring 255 (~30g on the AH)","Pattern from Timbermaw Hold rep.",'c'),O("Whipvine Cord",'r',"Dire Maul East · Alzzin the Wildshaper (19%)",""),O("Belt of the Archmage",'e',"Tailoring","",'c'),O("Gilded Waistcord",'r',"Tailoring","",'bn')],
   legs:[O("Padre's Trousers",'r',"Dire Maul West · Illyanna Ravenoak (18%)",""),O("Leggings of Conviction",'r',"Tailoring","Conviction set.",'cn'),O("Devout Skirt",'r',"Stratholme · Baron Rivendare (8.3%)",""),O("Dreadmist Leggings",'r',"Stratholme · Baron Rivendare (12%)","")],
   feet:[O("Swarmtender's Footpads",'r',"Tailoring","New #1 in timesaver's Dec 1 update.",'cn'),O("Boots of Conviction",'r',"Tailoring","Conviction set.",'cn'),O("Devout Sandals",'r',"Stratholme · Maleki the Pallid (19%)",""),O("Dreadmist Sandals",'r',"Stratholme · Baroness Anastari (16%)","")],
   ring1:[O("Fordring's Seal",'r',"Quest: In Dreams (Western Plaguelands)","Biggest jump over the next best ring."),O("The Postmaster's Seal",'r',"Stratholme · Postmaster Malown (20%)",""),O("Emerald Flame Ring",'r',"Dire Maul West · Prince Tortheldrin (18%)",""),O("Ring of Nature's Cycles",'r',"Quest: Work Well Done (Mount Hyjal)","",'n')],
@@ -160,9 +160,9 @@ const SPECS={
   shoulder:[O("Mantle of Conviction",'r',"Tailoring","New Forever Conviction set, almost as good.",'cn'),O("Dreadmist Mantle",'r',"Scholomance · Jandice Barov (17%)",""),O("Magister's Mantle",'r',"Scholomance · Ras Frostwhisper (18%)",""),O("Devout Mantle",'r',"UBRS · Solakar Flamewreath (19%)","")],
   back:[O("Fel Cape",'r',"Tailoring","",'c'),O("Shroud of the Exile",'r',"Quest: In Dreams (Western Plaguelands)",""),O("Amplifying Cloak",'r',"Dire Maul West · Magister Kalendris (14%)",""),O("Spritecaster Cape",'r',"BRD · Houndmaster Grebmar (26%)","")],
   chest:[O("Robes of Dark Summons",'r',"Blackmaw Hold · Impaan the Imprisoner (32%)","New Forever dungeon.",'n'),O("The Postmaster's Tunic",'r',"Stratholme · Postmaster Malown (25%)",""),O("Magister's Robes",'r',"UBRS · General Drakkisath (10%)",""),O("Devout Robe",'r',"UBRS · General Drakkisath (11%)","")],
-  wrist:[O("Netherpearl Cuffs",'r',"Tailoring","",'cn'),O("Ironweave Bracers",'r',"LBRS · Halycon (23%)","Huge jump over the next best bracers."),O("Runecloth Cuffs",'u',"Tailoring","",'c'),O("Manacle Cuffs",'r',"Quest: The Love Potion (BRD)","")],
+  wrist:[O("Netherpearl Cuffs",'r',"Tailoring","",'bn'),O("Ironweave Bracers",'r',"LBRS · Halycon (23%)","Huge jump over the next best bracers."),O("Runecloth Cuffs",'u',"Tailoring","",'c'),O("Manacle Cuffs",'r',"Quest: The Love Potion (BRD)","")],
   hands:[O("Felcloth Gloves",'r',"Tailoring","",'c'),O("Devout Gloves",'r',"Stratholme · Archivist Galford (21%) · BoE",""),O("Gloves of Spell Mastery",'e',"Tailoring","",'c'),O("Ironweave Gloves",'r',"Dire Maul East · Isalien (17%)","")],
-  waist:[O("Belt of the Archmage",'e',"Tailoring","",'c'),O("Ironweave Belt",'r',"LBRS · Mor Grayhoof (14%)",""),O("Ban'thok Sash",'r',"BRD · Ok'thor the Breaker (24%)",""),O("Black Waistcord",'r',"Tailoring","",'cn')],
+  waist:[O("Belt of the Archmage",'e',"Tailoring","",'c'),O("Ironweave Belt",'r',"LBRS · Mor Grayhoof (14%)",""),O("Ban'thok Sash",'r',"BRD · Ok'thor the Breaker (24%)",""),O("Black Waistcord",'r',"Tailoring","",'bn')],
   legs:[O("Leggings of Torment",'r',"UBRS · Lord Valthalak","New #1 in timesaver's Dec 1 update.",''),O("The Postmaster's Trousers",'r',"Stratholme · Postmaster Malown (16%)",""),O("Magister's Leggings",'r',"Stratholme · Baron Rivendare (8.7%)",""),O("Dreadmist Leggings",'r',"Stratholme · Baron Rivendare (12%)","")],
   feet:[O("Treads of Conviction",'r',"Tailoring","",'cn'),O("The Postmaster's Treads",'r',"Stratholme · Postmaster Malown (15%)",""),O("Dreadmist Sandals",'r',"Stratholme · Baroness Anastari (16%)",""),O("Ironweave Boots",'r',"UBRS · The Beast (24%)","")],
   ring1:[O("Rune Band of Wizardry",'r',"UBRS · Lord Valthalak (22%)",""),O("The Postmaster's Seal",'r',"Stratholme · Postmaster Malown (20%)","Way ahead of any other ring."),O("Don Mauricio's Band of Domination",'r',"Scholomance · Darkmaster Gandling (11%)",""),O("Jereman's Bauble",'r',"Quest: Return to Jereman (Mount Hyjal)","",'n')],
@@ -177,7 +177,7 @@ const SPECS={
 let IT={};const QC={Poor:'c',Common:'c',Uncommon:'u',Rare:'r',Epic:'e',Legendary:'e'};
 const ICON=n=>{const x=IT[n];return x?`<img src="https://wow.zamimg.com/images/wow/icons/large/${x.icon}.jpg" alt="" loading="lazy" onerror="this.remove()">`:''};
 const qOf=(n,q)=>IT[n]?QC[IT[n].q]||q:q;
-const TAG={c:['craft','✂️ alt crafts'],n:['new','⭐ new'],r:['route','🧭 on your route'],u:['unc','⚠️ unconfirmed'],p:['pvp','🏆 PvP']};
+const TAG={c:['craft','✂️ alt crafts'],b:['unc','🔒 craft it yourself (binds on pickup)'],n:['new','⭐ new'],r:['route','🧭 on your route'],u:['unc','⚠️ unconfirmed'],p:['pvp','🏆 PvP']};
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let spec=ld('bis-spec','holy'),sel=ld('bis-slot','chest'),have=ld('bis-have',{});

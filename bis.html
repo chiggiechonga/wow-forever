@@ -66,7 +66,7 @@ h2{margin:0;font:600 20px "Space Grotesk",Inter,sans-serif}
 .vt{font:700 10.5px Inter,sans-serif;letter-spacing:.03em;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
 .v-up{background:rgba(80,200,120,.16);color:#6ddc8f}.v-down{background:rgba(230,90,90,.14);color:#f08a8a}.v-same{background:rgba(200,200,200,.12);color:var(--soft)}.v-wear{background:rgba(120,170,255,.16);color:#8fb6ff}
 .small{font-size:11.5px;color:var(--soft)}
-</style><link rel="stylesheet" href="theme.css?v=1796620265">
+</style><link rel="stylesheet" href="theme.css?v=1796620931">
 <script src="shell.js?v=1796620265"></script>
 </head><body>
 <div class="app">
@@ -76,7 +76,7 @@ h2{margin:0;font:600 20px "Space Grotesk",Inter,sans-serif}
  </div>
  <div class="page">
   <div class="specline"><h2 id="specName"></h2><span class="sub" id="specSub"></span></div>
-  <div class="legend"><span>✂️ your tailor alt makes it</span><span>🔒 binds on pickup, only works if you craft it yourself</span><span>⭐ new in Forever</span><span>🧭 already on your leveling route</span><span>⚠️ unconfirmed, hover it in game first</span><span>🏆 PvP vendor</span><span>✓ = you have it (tick it in the list)</span></div>
+  <div class="legend"><span>✂️ you craft it (Tailoring/Enchanting on Brownie now)</span><span>🔒 binds on pickup, so it has to be you</span><span>⭐ new in Forever</span><span>🧭 already on your leveling route</span><span>⚠️ unconfirmed, hover it in game first</span><span>🏆 PvP vendor</span><span>✓ = you have it (tick it in the list)</span></div>
   <div class="doll">
    <div class="col left" id="L"></div>
    <div class="detail" id="D"></div>
@@ -120,8 +120,8 @@ const SPECS={
   head:[O("Mooncloth Circlet",'r',"Tailoring","",'c'),O("Devout Crown",'r',"Scholomance · Darkmaster Gandling (9.9%)","Devout set."),O("Dreadmist Mask",'r',"Scholomance · Darkmaster Gandling (8.2%)",""),O("The Postmaster's Band",'r',"Stratholme · Postmaster Malown (4.9%)","")],
   neck:[O("Animated Chain Necklace",'r',"Stratholme · Ramstein the Gorger (12%)",""),O("Heart of the Fiend",'r',"Scholomance · Kirtonos the Herald (20%)",""),O("Orb of the Darkmoon",'r',"Darkmoon Faire · 1200 tickets",""),O("Tooth of Gnarr",'r',"UBRS · General Drakkisath (24%)","")],
   shoulder:[O("Pauldrons of Conviction",'r',"Tailoring","New Forever Conviction set (pre-raid tailoring).",'cn'),O("Devout Mantle",'r',"UBRS · Solakar Flamewreath (19%)",""),O("Dreadmist Mantle",'r',"Scholomance · Jandice Barov (17%)",""),O("Magister's Mantle",'r',"Scholomance · Ras Frostwhisper (18%)","")],
-  back:[O("Hide of the Wild",'e',"Leatherworking (~165g on the AH)","Your leatherworking alt can make it, or buy it.",'c'),O("Cloak of the Cosmos",'e',"Dire Maul West · Immol'thar (16%)",""),O("Soulwoven Drape",'r',"Scholomance · Vectus (3.5%)",""),O("Chimaera Wing Cape",'r',"Quest: Bait the Beast (Mount Hyjal)","",'n')],
-  chest:[O("Truefaith Vestments",'r',"Tailoring 295 · priest only","Binds on pickup, so your alt can't make it for you: you'd need Tailoring 295 on Brownie. Pattern drops from Balnazzar (Stratholme Live).",'b'),O("Devout Robe",'r',"UBRS · General Drakkisath (11%)",""),O("Magister's Robes",'r',"UBRS · General Drakkisath (10%)",""),O("The Postmaster's Tunic",'r',"Stratholme · Postmaster Malown (25%)","")],
+  back:[O("Hide of the Wild",'e',"Leatherworking (~165g on the AH)","Buy it on the AH or from a leatherworker.",''),O("Cloak of the Cosmos",'e',"Dire Maul West · Immol'thar (16%)",""),O("Soulwoven Drape",'r',"Scholomance · Vectus (3.5%)",""),O("Chimaera Wing Cape",'r',"Quest: Bait the Beast (Mount Hyjal)","",'n')],
+  chest:[O("Truefaith Vestments",'r',"Tailoring 295 · priest only","Binds on pickup, so Brownie has to make it: Tailoring 295 + the pattern from Balnazzar (Stratholme Live).",'b'),O("Devout Robe",'r',"UBRS · General Drakkisath (11%)",""),O("Magister's Robes",'r',"UBRS · General Drakkisath (10%)",""),O("The Postmaster's Tunic",'r',"Stratholme · Postmaster Malown (25%)","")],
   wrist:[O("Nethergeld Cuffs",'r',"Tailoring 205","",'bn'),O("Ironweave Bracers",'r',"LBRS · Halycon (23%)",""),O("Funeral Cuffs",'r',"LBRS · Shadow Hunter Vosh'gajin (13%)",""),O("Wyrmthalak's Shackles",'r',"Quest: Maxwell's Mission (LBRS)","")],
   hands:[O("Mooncloth Gloves",'r',"Tailoring","",'c'),O("Handguards of Conviction",'r',"Tailoring","Conviction set.",'cn'),O("Devout Gloves",'r',"Stratholme · Archivist Galford (21%) · BoE",""),O("Gilded Gloves",'r',"Tailoring","",'bn')],
   waist:[O("Wisdom of the Timbermaw",'r',"Tailoring 255 (~30g on the AH)","Pattern from Timbermaw Hold rep.",'c'),O("Whipvine Cord",'r',"Dire Maul East · Alzzin the Wildshaper (19%)",""),O("Belt of the Archmage",'e',"Tailoring","",'c'),O("Gilded Waistcord",'r',"Tailoring","",'bn')],
@@ -177,7 +177,7 @@ const SPECS={
 let IT={};const QC={Poor:'c',Common:'c',Uncommon:'u',Rare:'r',Epic:'e',Legendary:'e'};
 const ICON=n=>{const x=IT[n];return x?`<img src="https://wow.zamimg.com/images/wow/icons/large/${x.icon}.jpg" alt="" loading="lazy" onerror="this.remove()">`:''};
 const qOf=(n,q)=>IT[n]?QC[IT[n].q]||q:q;
-const TAG={c:['craft','✂️ alt crafts'],b:['unc','🔒 craft it yourself (binds on pickup)'],n:['new','⭐ new'],r:['route','🧭 on your route'],u:['unc','⚠️ unconfirmed'],p:['pvp','🏆 PvP']};
+const TAG={c:['craft','✂️ you can craft it'],b:['craft','🔒 you craft it (binds on pickup)'],n:['new','⭐ new'],r:['route','🧭 on your route'],u:['unc','⚠️ unconfirmed'],p:['pvp','🏆 PvP']};
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let spec=ld('bis-spec','holy'),sel=ld('bis-slot','chest'),have=ld('bis-have',{});

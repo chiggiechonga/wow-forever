@@ -25,7 +25,8 @@ const PROFS={
  tailoring:{name:'Tailoring',key:'tlr',file:'data/tailoring.json',thing:'item',things:'items',raw:'cloth',raws:'cloth',
   cats:['All','Bolt','Bag','Shirt','Armor','Other'],farm:'I farm my cloth',shop:[['Bolt of Runecloth',10]],search:'item or cloth…',pvp:false,
   logo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f6c9da" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5"/><circle cx="17.5" cy="6.5" r="1.6"/><path d="M4 12c3-3 5 3 8 0s5 3 8 0"/></svg>'}};
-const PID=(new URLSearchParams(location.search).get('p')||(()=>{try{return localStorage.getItem('prof-last')}catch(e){return null}})()||'alchemy').toLowerCase();
+try{if(!localStorage.getItem('prof-setup-v2')){localStorage.setItem('prof-last','tailoring');localStorage.setItem('prof-setup-v2','1')}}catch(e){}
+const PID=(new URLSearchParams(location.search).get('p')||(()=>{try{return localStorage.getItem('prof-last')}catch(e){return null}})()||'tailoring').toLowerCase();
 const P=PROFS[PID]||PROFS.alchemy;try{localStorage.setItem('prof-last',PROFS[PID]?PID:'alchemy')}catch(e){}
 const K=k=>P.key+'-'+k;
 const cap=w=>w[0].toUpperCase()+w.slice(1);
@@ -388,6 +389,23 @@ function renderAll(){header();renderTop();renderProfit();renderRaw();renderShop(
 function showTab(t){S.tab=t;store(K('tab'),t);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t)}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 const getJSON=u=>fetch(u+'?v='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+
+// ---- who makes what (main = Brownie, alt = lv 19) ----
+const SETUP_NOTE={
+ tailoring:"<b>Brownie levels this.</b> Runecloth drops all over the 50-60 zones, so turn it into bolts as you go. Goals: <b>Nethergeld Cuffs</b> (Holy BiS wrist, Tailoring 205) and <b>Truefaith Vestments</b> (Holy BiS chest, Tailoring 295 + the pattern from Balnazzar in Stratholme). Both bind on pickup, so only Brownie can make them. Mooncloth pieces and Swarmtender's Footpads bind on equip.",
+ alchemy:"<b>Your alt makes these now.</b> At Lv 19 it can only pick low-level herbs, so buy the higher herbs on the AH until it levels up. Potions, elixirs and flasks can all be mailed to Brownie.",
+ cooking:"<b>Brownie:</b> Cooking 256. Caster food for dungeons and raids is in the Caster food tab.",
+};
+function setupStrip(){
+ if(document.getElementById('setup'))return;
+ const d=document.createElement('div');d.id='setup';d.className='setup';
+ d.innerHTML=`<div class="who"><span class="wl">BROWNIE · LV 50 PRIEST</span><span class="pf on">🧵 Tailoring</span><span class="pf on">✨ Enchanting</span><span class="pf">🍳 Cooking</span><span class="pf">🎣 Fishing</span></div>
+ <div class="who"><span class="wl">YOUR ALT · LV 19</span><span class="pf on">🧪 Alchemy</span><span class="pf on">🌿 Herbalism</span></div>
+ ${SETUP_NOTE[PID]?`<div class="sn">${SETUP_NOTE[PID]}</div>`:''}
+ ${PID==='tailoring'?'<div class="sn"><b>Enchanting (Brownie):</b> disenchant the soulbound greens and blues from your own dungeon runs (they can\'t be mailed) and enchant your own gear. The <a href="disenchant.html">Disenchant</a> page shows what\'s worth breaking down.</div>':''}`;
+ const top=document.querySelector('.app .top');top&&top.after(d);
+}
+setupStrip();
 const OTHER=Object.keys(PROFS).filter(k=>k!==PID&&PROFS[k]);
 Promise.all([getJSON(P.file),getJSON('data/prices.json'),getJSON('data/history.json'),getJSON('data/status.json'),...OTHER.map(k=>getJSON(PROFS[k].file))]).then(([a,p,h,st,...others])=>{
  A=a;A.raw=A.raw||A.herbs||[];RAWS[PID]=A.raw;A.recipes.forEach(r=>{r.prof=PID;RECIPE[r.n]=r;if(!PRODUCT[O(r)])PRODUCT[O(r)]=r});

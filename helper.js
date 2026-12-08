@@ -161,17 +161,18 @@ function preMissing(nm,s0,i0){const me=norm(String(nm).replace(/^Hand in: /,'').
 
 // ---- quest level colour + XP (Wowhead Forever data, classic colour/XP rules) ----
 var QX={};
-fetch('data/qxp.json?v=1').then(r=>r.json()).then(j=>{QX=j;try{render()}catch(e){}}).catch(()=>{});
+fetch('data/qxp.json?v=2').then(r=>r.json()).then(j=>{QX=j;try{render()}catch(e){}}).catch(()=>{});
 const grayLv=L=>L<=5?0:L<=39?L-Math.floor(L/10)-5:L-Math.floor(L/5)-1;
 const qColor=(q,L)=>{const d=q-L;return d>=5?'red':d>=3?'orange':d>=-2?'yellow':q>grayLv(L)?'green':'gray'};
 const qXpAt=(xp,q,L)=>{const d=L-q;const f=d<=5?1:d===6?.8:d===7?.6:d===8?.4:d===9?.2:.1;return Math.round(xp*f/5)*5};
-const grayAt=q=>{for(let L=q;L<=70;L++)if(grayLv(L)>=q)return L;return 99};
+const grayAt=q=>{for(let L=q;L<=60;L++)if(grayLv(L)>=q)return L;return 0};
+const grayTxt=q=>{const g=grayAt(q);return g?`gray at ${g}`:'never gray before 60'};
 function qxChip(nm){
  const key=String(nm).replace(/^Hand in: /,'');const d=QX[key];if(!d)return '';
  const [q,req,xp]=d;const L=C&&C.lv?C.lv:0;const col=L?qColor(q,L):'none';
  const fmt=n=>n.toLocaleString('en-US');let x=xp?`${fmt(xp)} xp`:'';let note='';
  if(L&&xp){const now=qXpAt(xp,q,L);if(now<xp)x=`<s>${fmt(xp)}</s> ${fmt(now)} xp`}
- if(L){if(col==='red'||col==='orange'||col==='yellow')note=` · green at ${q+3}, gray at ${grayAt(q)}`;else if(col==='green')note=` · gray at ${grayAt(q)}`;else if(col==='gray')note=' · gray for you'}
+ if(L){if(col==='red'||col==='orange'||col==='yellow')note=` · green at ${q+3}, ${grayTxt(q)}`;else if(col==='green')note=` · ${grayTxt(q)}`;else if(col==='gray')note=' · gray for you'}
  const title=`Quest level ${q}${req?` (needs ${req})`:''}. Colour is for your Lv ${L||'?'}: XP drops once you're 6+ levels above the quest. XP from Wowhead.`;
  return `<span class="qx qx-${col}" title="${esc(title)}"><i></i>Lv ${q}${x?' · '+x:''}${note}</span>`;
 }

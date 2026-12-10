@@ -248,6 +248,12 @@ s29:[
  {k:'dng',h:"Priest: Benediction staff chain (at 60, optional)",i:['@A Warning','@The Balance of Light and Shadow']},
  {k:'train',h:"The end",i:['@DING 60']},
  {k:'turn',h:"On your way to Mount Hyjal (Felwood)",i:['@Hand in: Blood of Morphaz']}],
+s31:[
+ {k:'do',h:"Before you start: Devout set (Tier 0) + Argent Dawn honored",i:["@Get Honored with Argent Dawn","@Devout Bracers + Belt + Gloves","@Devout Sandals + Skirt","@Devout Mantle + Robe","@Devout Crown","@Save up ~220g"]},
+ {k:'town',h:"Part 1: bracers (Ironforge → Gadgetzan)",i:["@An Earnest Proposition","@A Supernatural Device","@The Ectoplasmic Distiller","@Hunting for Ectoplasm","@A Portable Power Source","@A Shifty Merchant","@Return to Deliana"]},
+ {k:'town',h:"Part 2: belt + gloves",i:["@Just Compensation"]},
+ {k:'dng',h:"Part 3: Anthion (Stratholme, Dire Maul, BRD)",i:["@In Search of Anthion","@Dead Man's Plea","@Proof of Life","@Anthion's Strange Request","@Anthion's Old Friend","@Falrin's Vendetta","@The Instigator's Enchantment","@The Challenge","@Anthion's Parting Words"]},
+ {k:'dng',h:"Part 4: Bodley + Lord Valthalak",i:["@Bodley's Unfortunate Fate","@The Three Kings of Flame","@Components of Importance","@The Left Piece of Lord Valthalak's Amulet","@I See Alcaz Island In Your Future...","@More Components of Importance","@The Right Piece of Lord Valthalak's Amulet","@Final Preparations","@Mea Culpa, Lord Valthalak","@Return to Bodley","@Back to the Beginning","@Saving the Best for Last"]}],
 d3:[
  {k:'do',h:"Maraudon quests: grab around the entrance (Desolace)",i:['@Twisted Evils','@Vyletongue Corruption',"@The Pariah's Instructions",'@Legends of Maraudon','@Corruption of Earth and Seed']},
  {k:'dng',h:"Legacy runs",i:['@Legacy: Maraudon','@Legacy: Alcaz Island Prison']}],

@@ -172,7 +172,6 @@ function qxChip(nm){
  const [q,req,xp]=d;const L=C&&C.lv?C.lv:0;const col=L?qColor(q,L):'none';
  const fmt=n=>n.toLocaleString('en-US');let x=xp?`${fmt(xp)} xp`:'';let note='';
  if(L&&xp){const now=qXpAt(xp,q,L);if(now<xp)x=`<s>${fmt(xp)}</s> ${fmt(now)} xp`}
- if(L){if(col==='red'||col==='orange'||col==='yellow')note=` · green at ${q+3}, ${grayTxt(q)}`;else if(col==='green')note=` · ${grayTxt(q)}`;else if(col==='gray')note=' · gray for you'}
  const title=`Quest level ${q}${req?` (needs ${req})`:''}. Colour is for your Lv ${L||'?'}: XP drops once you're 6+ levels above the quest. XP from Wowhead.`;
  return `<span class="qx qx-${col}" title="${esc(title)}"><i></i>Lv ${q}${x?' · '+x:''}${note}</span>`;
 }

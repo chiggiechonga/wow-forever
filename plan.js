@@ -253,7 +253,8 @@ s31:[
  {k:'town',h:"Part 1: bracers (Ironforge → Gadgetzan)",i:["@An Earnest Proposition","@A Supernatural Device","@The Ectoplasmic Distiller","@Hunting for Ectoplasm","@A Portable Power Source","@A Shifty Merchant","@Return to Deliana"]},
  {k:'town',h:"Part 2: belt + gloves",i:["@Just Compensation"]},
  {k:'dng',h:"Part 3: Anthion (Stratholme, Dire Maul, BRD)",i:["@In Search of Anthion","@Dead Man's Plea","@Proof of Life","@Anthion's Strange Request","@Anthion's Old Friend","@Falrin's Vendetta","@The Instigator's Enchantment","@The Challenge","@Anthion's Parting Words"]},
- {k:'dng',h:"Part 4: Bodley + Lord Valthalak",i:["@Bodley's Unfortunate Fate","@The Three Kings of Flame","@Components of Importance","@The Left Piece of Lord Valthalak's Amulet","@I See Alcaz Island In Your Future...","@More Components of Importance","@The Right Piece of Lord Valthalak's Amulet","@Final Preparations","@Mea Culpa, Lord Valthalak","@Return to Bodley","@Back to the Beginning","@Saving the Best for Last"]}],
+ {k:'dng',h:"Part 4: Bodley + Lord Valthalak",i:["@Bodley's Unfortunate Fate","@The Three Kings of Flame","@Components of Importance","@The Left Piece of Lord Valthalak's Amulet","@I See Alcaz Island In Your Future...","@More Components of Importance","@The Right Piece of Lord Valthalak's Amulet","@Final Preparations","@Mea Culpa, Lord Valthalak","@Return to Bodley","@Back to the Beginning","@Saving the Best for Last"]},
+ {k:'do',h:"After: the other spec's set",i:['@Second spec set (Holy or Shadow, whichever you skipped)']}],
 d3:[
  {k:'do',h:"Maraudon quests: grab around the entrance (Desolace)",i:['@Twisted Evils','@Vyletongue Corruption',"@The Pariah's Instructions",'@Legends of Maraudon','@Corruption of Earth and Seed']},
  {k:'dng',h:"Legacy runs",i:['@Legacy: Maraudon','@Legacy: Alcaz Island Prison']}],
